@@ -51,18 +51,18 @@ function Register() {
     };
 
     return (
-        <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-950 via-gray-900 to-slate-800 p-6">
+        <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 p-6">
 
             <form
                 onSubmit={handleSubmit}
-                className="w-full max-w-md bg-white rounded-2xl shadow-2xl p-8"
+                className="w-full max-w-md bg-white/95 backdrop-blur-sm rounded-2xl shadow-2xl p-8 sm:p-10 border border-white/15"
             >
 
-                <h2 className="text-3xl font-extrabold text-center text-slate-900 mb-2">
+                <h2 className="text-3xl font-bold tracking-tight text-center text-slate-900 mb-2">
                     Student Registration
                 </h2>
 
-                <p className="text-center text-gray-500 mb-8">
+                <p className="text-sm text-center text-slate-500 mb-8">
                     Create your account to continue.
                 </p>
 
@@ -75,7 +75,7 @@ function Register() {
                         value={form.name}
                         onChange={handleChange}
                         required
-                        className="w-full px-4 py-3 border rounded-xl"
+                        className="w-full px-4 py-3 text-sm text-slate-900 bg-slate-50/70 border border-slate-200 rounded-xl outline-none focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/15 transition"
                     />
 
                     <input
@@ -85,7 +85,7 @@ function Register() {
                         value={form.email}
                         onChange={handleChange}
                         required
-                        className="w-full px-4 py-3 border rounded-xl"
+                        className="w-full px-4 py-3 text-sm text-slate-900 bg-slate-50/70 border border-slate-200 rounded-xl outline-none focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/15 transition"
                     />
 
                     <input
@@ -95,7 +95,7 @@ function Register() {
                         value={form.department}
                         onChange={handleChange}
                         required
-                        className="w-full px-4 py-3 border rounded-xl"
+                        className="w-full px-4 py-3 text-sm text-slate-900 bg-slate-50/70 border border-slate-200 rounded-xl outline-none focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/15 transition"
                     />
 
                     <input
@@ -105,7 +105,7 @@ function Register() {
                         value={form.age}
                         onChange={handleChange}
                         required
-                        className="w-full px-4 py-3 border rounded-xl"
+                        className="w-full px-4 py-3 text-sm text-slate-900 bg-slate-50/70 border border-slate-200 rounded-xl outline-none focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/15 transition"
                     />
 
                     <input
@@ -115,26 +115,26 @@ function Register() {
                         value={form.password}
                         onChange={handleChange}
                         required
-                        className="w-full px-4 py-3 border rounded-xl"
+                        className="w-full px-4 py-3 text-sm text-slate-900 bg-slate-50/70 border border-slate-200 rounded-xl outline-none focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/15 transition"
                     />
 
                     <Button
                         type="submit"
                         disabled={loading}
-                        className="w-full py-6 rounded-xl bg-blue-600 hover:bg-blue-700"
+                        className="w-full h-12 mt-1 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-md shadow-indigo-600/20 cursor-pointer"
                     >
                         {loading ? "Registering..." : "Register"}
                     </Button>
 
                 </div>
 
-                <p className="text-center text-sm text-gray-500 mt-6">
+                <p className="text-center text-sm text-slate-500 mt-6">
                     Already have an account?
                 </p>
 
                 <Link
                     to="/login"
-                    className="block text-center text-blue-600 font-bold mt-2"
+                    className="block w-full py-2.5 mt-2 text-center rounded-xl border border-indigo-200 bg-indigo-50/50 text-indigo-700 text-sm font-semibold hover:bg-indigo-50 hover:border-indigo-300 transition"
                 >
                     Login Now
                 </Link>

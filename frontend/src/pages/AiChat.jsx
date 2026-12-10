@@ -31,19 +31,19 @@ function AIChat() {
     };
 
     return (
-        <div className="flex-1 min-h-screen bg-gray-100 p-6">
+        <div className="flex-1 min-h-full bg-slate-50 p-6 md:p-10">
 
             <div className="max-w-4xl mx-auto">
 
-                <h1 className="text-3xl font-bold text-gray-800 mb-2">
+                <h1 className="text-3xl font-bold tracking-tight text-slate-900 mb-1.5">
                     AI Assistant
                 </h1>
 
-                <p className="text-gray-500 mb-6">
+                <p className="text-sm text-slate-500 mb-6">
                     Ask questions and get answers from Gemini AI.
                 </p>
 
-                <div className="bg-white rounded-xl shadow-md p-6">
+                <div className="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-6 md:p-8">
 
                     <form onSubmit={handleSubmit}>
 
@@ -52,13 +52,13 @@ function AIChat() {
                             onChange={(e) => setMessage(e.target.value)}
                             placeholder="Ask something..."
                             rows={4}
-                            className="w-full border border-gray-300 rounded-lg p-4 outline-none focus:ring-2 focus:ring-blue-500 resize-none"
+                            className="w-full bg-slate-50/70 border border-slate-200 rounded-xl p-4 text-sm text-slate-900 outline-none focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/15 transition resize-none"
                         />
 
                         <button
                             type="submit"
                             disabled={loading || !message.trim()}
-                            className="mt-4 bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 disabled:opacity-50"
+                            className="mt-4 bg-indigo-600 text-white text-sm font-semibold px-6 py-2.5 rounded-xl hover:bg-indigo-700 shadow-sm shadow-indigo-600/20 disabled:opacity-50 transition cursor-pointer"
                         >
                             {loading ? "Generating..." : "Ask AI"}
                         </button>
@@ -66,19 +66,19 @@ function AIChat() {
                     </form>
 
                     {loading && (
-                        <p className="mt-6 text-gray-500">
+                        <p className="mt-6 text-sm text-slate-500 animate-pulse">
                             Gemini is thinking...
                         </p>
                     )}
 
                     {reply && (
-                        <div className="mt-6 bg-gray-50 border border-gray-200 rounded-lg p-5">
+                        <div className="mt-6 bg-slate-50 border border-slate-200 rounded-xl p-5">
 
-                            <h2 className="font-bold text-lg text-gray-800 mb-3">
+                            <h2 className="font-bold text-base text-slate-900 mb-2">
                                 AI Response
                             </h2>
 
-                            <p className="text-gray-700 whitespace-pre-wrap leading-7">
+                            <p className="text-sm text-slate-700 whitespace-pre-wrap leading-7">
                                 {reply}
                             </p>
 

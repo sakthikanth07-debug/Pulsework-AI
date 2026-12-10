@@ -39,17 +39,19 @@ const DashBoard = () => {
     
 
     return (
-        <div className='flex-1 p-6 flex flex-col gap-6'>
+        <div className='flex-1 min-h-full bg-slate-50 p-6 md:p-10 flex flex-col gap-6'>
 
-            <h1 className='text-xl font-semibold tracking-tight'>
-                Dashboard
-            </h1>
+            <div className='flex flex-wrap items-center justify-between gap-3'>
+                <h1 className='text-3xl font-bold tracking-tight text-slate-900'>
+                    Dashboard
+                </h1>
 
-            <h3 className='text-sm px-2.5 py-1 rounded-full'>
-                Student count: {students.length}
-            </h3>
+                <h3 className='text-xs font-semibold px-3 py-1.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200'>
+                    Student count: {students.length}
+                </h3>
+            </div>
 
-            <p>Check the browser console for Socket.IO connections.</p>
+            <p className='text-sm text-slate-500'>Check the browser console for Socket.IO connections.</p>
 
             <div className='flex flex-wrap items-start gap-6'>
 

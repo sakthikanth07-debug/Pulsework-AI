@@ -87,30 +87,30 @@ function Students() {
     }
 
     return (
-        <div className='w-full min-h-screen bg-slate-100 p-6 md:p-10'>
+        <div className='w-full min-h-full bg-slate-50 p-6 md:p-10'>
 
-            <div className='w-full'>
+            <div className='max-w-6xl mx-auto'>
 
                 {/* Page Heading */}
                 <div className='mb-8'>
-                    <h1 className='text-3xl font-extrabold text-slate-900'>
+                    <h1 className='text-3xl font-bold tracking-tight text-slate-900'>
                         Student Management
                     </h1>
-                    <p className='text-gray-500 mt-2'>
+                    <p className='text-sm text-slate-500 mt-1.5'>
                         Manage student records, details and information.
                     </p>
                 </div>
 
                 {/* Student Form */}
                 {errorMessage && (
-                    <div className='mb-6 rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-sm font-medium text-red-700'>
+                    <div className='mb-6 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-700'>
                         {errorMessage}
                     </div>
                 )}
 
-                <div className='w-full bg-white rounded-2xl shadow-lg border border-gray-200 p-6 md:p-8 mb-10'>
+                <div className='w-full bg-white rounded-2xl shadow-sm border border-slate-200/80 p-6 md:p-8 mb-8'>
 
-                    <h2 className='text-xl font-bold text-slate-800 mb-6'>
+                    <h2 className='text-lg font-bold text-slate-900 mb-6'>
                         {editId ? "Update Student" : "Add New Student"}
                     </h2>
 
@@ -119,7 +119,7 @@ function Students() {
                         <div className='grid grid-cols-1 md:grid-cols-2 gap-5'>
 
                             <div>
-                                <label className='block text-sm font-semibold text-gray-700 mb-2'>
+                                <label className='block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-2'>
                                     Student Name
                                 </label>
                                 <input
@@ -129,12 +129,12 @@ function Students() {
                                     value={formData.name}
                                     onChange={handleChange}
                                     required
-                                    className='w-full border border-gray-300 rounded-xl px-4 py-3 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition'
+                                    className='w-full bg-slate-50/70 border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-900 outline-none focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/15 transition'
                                 />
                             </div>
 
                             <div>
-                                <label className='block text-sm font-semibold text-gray-700 mb-2'>
+                                <label className='block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-2'>
                                     Email Address
                                 </label>
                                 <input
@@ -144,12 +144,12 @@ function Students() {
                                     value={formData.email}
                                     onChange={handleChange}
                                     required
-                                    className='w-full border border-gray-300 rounded-xl px-4 py-3 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition'
+                                    className='w-full bg-slate-50/70 border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-900 outline-none focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/15 transition'
                                 />
                             </div>
 
                             <div>
-                                <label className='block text-sm font-semibold text-gray-700 mb-2'>
+                                <label className='block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-2'>
                                     Department
                                 </label>
                                 <input
@@ -159,12 +159,12 @@ function Students() {
                                     value={formData.department}
                                     onChange={handleChange}
                                     required
-                                    className='w-full border border-gray-300 rounded-xl px-4 py-3 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition'
+                                    className='w-full bg-slate-50/70 border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-900 outline-none focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/15 transition'
                                 />
                             </div>
 
                             <div>
-                                <label className='block text-sm font-semibold text-gray-700 mb-2'>
+                                <label className='block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-2'>
                                     Age
                                 </label>
                                 <input
@@ -176,7 +176,7 @@ function Students() {
                                     min="18"
                                     max="50"
                                     required
-                                    className='w-full border border-gray-300 rounded-xl px-4 py-3 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition'
+                                    className='w-full bg-slate-50/70 border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-900 outline-none focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/15 transition'
                                 />
                             </div>
 
@@ -185,9 +185,8 @@ function Students() {
                         <div className='flex flex-wrap gap-3 mt-7'>
 
                             <Button
-                                variant="primary"
                                 type="submit"
-                                className='px-6 py-5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold shadow-md transition'
+                                className='h-11 px-6 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm shadow-indigo-600/20 transition cursor-pointer'
                             >
                                 {editId ? "Update Student" : "Add Student"}
                             </Button>
@@ -197,7 +196,7 @@ function Students() {
                                     variant="secondary"
                                     type="button"
                                     onClick={handleCancel}
-                                    className='px-6 py-5 rounded-xl'
+                                    className='h-11 px-6 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold cursor-pointer'
                                 >
                                     Cancel
                                 </Button>
@@ -209,71 +208,70 @@ function Students() {
                 </div>
 
                 {/* Students Table */}
-                <div className='w-full bg-white rounded-2xl shadow-lg border border-gray-200 p-6 md:p-8'>
+                <div className='w-full bg-white rounded-2xl shadow-sm border border-slate-200/80 p-6 md:p-8'>
 
                     <div className='flex justify-between items-center mb-6'>
                         <div>
-                            <h2 className='text-xl font-bold text-slate-800'>
+                            <h2 className='text-lg font-bold text-slate-900'>
                                 Students List
                             </h2>
-                            <p className='text-sm text-gray-500 mt-1'>
+                            <p className='text-xs font-medium text-slate-500 mt-1'>
                                 Total Students: {students.length}
                             </p>
                         </div>
                     </div>
 
-                    <div className='overflow-x-auto'>
+                    <div className='overflow-x-auto rounded-xl border border-slate-200'>
 
                         <table className='w-full text-left border-collapse'>
 
                             <thead>
-                                <tr className='bg-slate-900 text-white'>
-                                    <th className='p-4 rounded-tl-lg'>Name</th>
-                                    <th className='p-4'>Email</th>
-                                    <th className='p-4'>Department</th>
-                                    <th className='p-4'>Age</th>
-                                    <th className='p-4 text-center rounded-tr-lg'>Actions</th>
+                                <tr className='bg-slate-900 text-slate-100 text-xs uppercase tracking-wider'>
+                                    <th className='px-5 py-3.5 font-semibold'>Name</th>
+                                    <th className='px-5 py-3.5 font-semibold'>Email</th>
+                                    <th className='px-5 py-3.5 font-semibold'>Department</th>
+                                    <th className='px-5 py-3.5 font-semibold'>Age</th>
+                                    <th className='px-5 py-3.5 font-semibold text-center'>Actions</th>
                                 </tr>
                             </thead>
 
-                            <tbody>
+                            <tbody className='divide-y divide-slate-200 text-sm'>
 
                                 {students.map((s) => (
                                     <tr
                                         key={s._id}
-                                        className='border-b border-gray-200 hover:bg-blue-50 transition'
+                                        className='hover:bg-indigo-50/40 transition-colors'
                                     >
-                                        <td className='p-4 font-semibold text-slate-800'>
+                                        <td className='px-5 py-4 font-semibold text-slate-900'>
                                             {s.name}
                                         </td>
 
-                                        <td className='p-4 text-gray-600'>
+                                        <td className='px-5 py-4 text-slate-600'>
                                             {s.email}
                                         </td>
 
-                                        <td className='p-4 text-gray-600'>
+                                        <td className='px-5 py-4 text-slate-600'>
                                             {s.department}
                                         </td>
 
-                                        <td className='p-4 text-gray-600'>
+                                        <td className='px-5 py-4 text-slate-600'>
                                             {s.age}
                                         </td>
 
-                                        <td className='p-4'>
+                                        <td className='px-5 py-4'>
                                             <div className='flex justify-center gap-2'>
 
                                                 <Button
-                                                    variant="primary"
                                                     onClick={() => handleEdit(s)}
-                                                    className='px-4 py-2 rounded-lg'
+                                                    className='h-8 px-3.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold cursor-pointer'
                                                 >
                                                     Edit
                                                 </Button>
 
                                                 <Button
-                                                    variant="danger"
+                                                    variant="destructive"
                                                     onClick={() => handleDelete(s._id)}
-                                                    className='px-4 py-2 rounded-lg'
+                                                    className='h-8 px-3.5 rounded-lg bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white border border-rose-200 text-xs font-semibold cursor-pointer'
                                                 >
                                                     Delete
                                                 </Button>
@@ -285,7 +283,7 @@ function Students() {
 
                                 {students.length === 0 && (
                                     <tr>
-                                        <td colSpan="5" className='p-8 text-center text-gray-500'>
+                                        <td colSpan="5" className='p-10 text-center text-sm text-slate-500'>
                                             No students found.
                                         </td>
                                     </tr>

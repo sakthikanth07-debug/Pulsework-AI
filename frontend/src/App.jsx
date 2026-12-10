@@ -41,24 +41,24 @@ const App = () => {
 
     if (loading) {
         return (
-            <div className="min-h-screen flex items-center justify-center">
+            <div className="min-h-screen flex items-center justify-center bg-slate-50 text-slate-600 text-sm font-medium tracking-wide">
                 Checking login...
             </div>
         )
     }
 
     return (
-        <div>
+        <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
 
             {isLoggedIn && (
                 <Navbar onLogout={() => setIsLoggedIn(false)} />
             )}
 
-            <div className="flex">
+            <div className="flex flex-1">
 
                 {isLoggedIn && <Sidebar />}
 
-                <div className="flex-1">
+                <div className="flex-1 min-w-0">
 
                     <Routes>
 

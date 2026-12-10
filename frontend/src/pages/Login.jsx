@@ -33,22 +33,22 @@ function Login({ onLogin }) {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-950 via-gray-900 to-slate-800 p-6">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 p-6">
       <form
         onSubmit={handleLogin}
-        className="w-full max-w-md bg-white rounded-2xl shadow-2xl p-8 border border-gray-200"
+        className="w-full max-w-md bg-white/95 backdrop-blur-sm rounded-2xl shadow-2xl p-8 sm:p-10 border border-white/15"
       >
         <div className="text-center mb-8">
-          <h2 className="text-3xl font-extrabold text-slate-900">
+          <h2 className="text-3xl font-bold tracking-tight text-slate-900">
             Student Login
           </h2>
-          <p className="text-gray-500 mt-2">
+          <p className="text-sm text-slate-500 mt-2">
             Welcome back! Sign in to continue.
           </p>
         </div>
 
         <div className="mb-5">
-          <label className="block text-sm font-semibold text-gray-700 mb-2">
+          <label className="block text-sm font-medium text-slate-700 mb-1.5">
             Email Address
           </label>
           <input
@@ -57,12 +57,12 @@ function Login({ onLogin }) {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
-            className="w-full px-4 py-3 border border-gray-300 rounded-xl outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+            className="w-full px-4 py-3 text-sm text-slate-900 bg-slate-50/70 border border-slate-200 rounded-xl outline-none focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/15 transition"
           />
         </div>
 
         <div className="mb-7">
-          <label className="block text-sm font-semibold text-gray-700 mb-2">
+          <label className="block text-sm font-medium text-slate-700 mb-1.5">
             Password
           </label>
           <input
@@ -71,27 +71,27 @@ function Login({ onLogin }) {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             required
-            className="w-full px-4 py-3 border border-gray-300 rounded-xl outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+            className="w-full px-4 py-3 text-sm text-slate-900 bg-slate-50/70 border border-slate-200 rounded-xl outline-none focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/15 transition"
           />
         </div>
 
-        <Button type="submit" className="w-full py-6 rounded-xl text-base font-bold bg-blue-600 hover:bg-blue-700">
+        <Button type="submit" className="w-full h-12 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-md shadow-indigo-600/20 cursor-pointer">
           Login
         </Button>
 
         <div className="text-center mt-6">
-          <p className="text-sm text-gray-500 mb-3">
+          <p className="text-sm text-slate-500 mb-3">
             Don't have an account?
           </p>
           <Link
             to="/register"
-            className="block w-full py-3 rounded-xl border-2 border-blue-600 text-blue-600 font-bold hover:bg-blue-50"
+            className="block w-full py-2.5 rounded-xl border border-indigo-200 bg-indigo-50/50 text-indigo-700 text-sm font-semibold hover:bg-indigo-50 hover:border-indigo-300 transition"
           >
             Register Now
           </Link>
         </div>
 
-        <p className="text-center text-sm text-gray-500 mt-6">
+        <p className="text-center text-xs text-slate-400 mt-6">
           Student Management System
         </p>
       </form>

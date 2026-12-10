@@ -12,8 +12,10 @@ class ErrorBoundary extends Component{
     render(){
         if(this.state.hasError){
             return (
-                <div className="flex-1 p-6">
-                    <p className="text-red-600 font-semibold text-lg">Something went wrong. Please try again.</p>
+                <div className="min-h-screen flex items-center justify-center bg-slate-50 p-6">
+                    <p className="rounded-2xl border border-rose-200 bg-rose-50 px-6 py-4 text-rose-700 font-semibold text-base shadow-sm">
+                        Something went wrong. Please try again.
+                    </p>
                 </div>
             )
         }
