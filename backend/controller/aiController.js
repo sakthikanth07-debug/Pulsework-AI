@@ -3,6 +3,13 @@ import sanitizeOutput from "../utils/sanitizeOutput.js";
 
 export const askGemini = async(req,res)=>{
     try{
+        if (!process.env.GEMINI_API_KEY) {
+            return res.status(503).json({
+                success: false,
+                message: "AI service is not configured"
+            });
+        }
+
         const {question}=req.body;
 
         if(!question || typeof question !== "string" || !question.trim()){

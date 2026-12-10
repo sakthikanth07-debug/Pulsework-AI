@@ -1,8 +1,25 @@
-  const errorHandler = (err,req,res,next) => {
-    console.log(err.message)
-    const statusCode=err.statusCode||500;
+const errorHandler = (err, req, res, next) => {
+  console.error(err.message);
 
-    res.status(500).json({message:err.message||"internal server error",success:false})
+  if (err.code === 11000) {
+    return res.status(409).json({
+      message: "Email already exists",
+      success: false
+    });
   }
 
-  export default errorHandler
+  if (err.name === "ValidationError" || err.name === "CastError") {
+    return res.status(400).json({
+      message: err.message || "Invalid input",
+      success: false
+    });
+  }
+
+  const statusCode = err.statusCode || 500;
+  res.status(statusCode).json({
+    message: err.message || "Internal server error",
+    success: false
+  });
+};
+
+export default errorHandler;

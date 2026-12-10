@@ -6,6 +6,6 @@ import aiRateLimiter from "../middleware/aiRateLimiter.js";
 
 const router = express.Router();
 
-router.post("/ask",aiRateLimiter,askGemini);
+router.post("/ask", authMiddleware, aiRateLimiter, askGemini);
 
 export default router;

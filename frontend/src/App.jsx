@@ -24,25 +24,19 @@ const App = () => {
     const [isLoggedIn, setIsLoggedIn] = useState(false)
     const [loading, setLoading] = useState(true)
 
-    // Check existing login session
     useEffect(() => {
-
         const checkLogin = async () => {
-
             try {
                 await getProfile()
                 setIsLoggedIn(true)
-
             } catch (error) {
                 setIsLoggedIn(false)
-
             } finally {
                 setLoading(false)
             }
         }
 
         checkLogin()
-
     }, [])
 
     if (loading) {
@@ -54,10 +48,11 @@ const App = () => {
     }
 
     return (
-
         <div>
 
-            {isLoggedIn && <Navbar />}
+            {isLoggedIn && (
+                <Navbar onLogout={() => setIsLoggedIn(false)} />
+            )}
 
             <div className="flex">
 
@@ -67,7 +62,6 @@ const App = () => {
 
                     <Routes>
 
-                        {/* Login */}
                         <Route
                             path="/login"
                             element={
@@ -77,7 +71,6 @@ const App = () => {
                             }
                         />
 
-                        {/* Register */}
                         <Route
                             path="/register"
                             element={
@@ -87,7 +80,6 @@ const App = () => {
                             }
                         />
 
-                        {/* Dashboard */}
                         <Route
                             path="/"
                             element={
@@ -97,7 +89,6 @@ const App = () => {
                             }
                         />
 
-                        {/* Protected pages */}
                         <Route
                             path="/about"
                             element={isLoggedIn ? <About /> : <Navigate to="/login" replace />}
@@ -141,12 +132,7 @@ const App = () => {
                     </Routes>
 
                 </div>
-
             </div>
-
-            {isLoggedIn && (
-    <Navbar onLogout={() => setIsLoggedIn(false)} />
-)}
 
         </div>
     )

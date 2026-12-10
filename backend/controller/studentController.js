@@ -1,22 +1,61 @@
-import Student from '../model/Student.js'
-import { uploadToCloudinary } from '../utils/uploadToCloudinary.js'
-import bcrypt from "bcryptjs"
-import jwt from "jsonwebtoken"
-import logger from '../utils/logger.js'
+import crypto from "node:crypto";
+import Student from "../model/Student.js";
+import { uploadToCloudinary } from "../utils/uploadToCloudinary.js";
+import bcrypt from "bcryptjs";
+import jwt from "jsonwebtoken";
+import logger from "../utils/logger.js";
 
+function getCookieOptions() {
+    const isProduction = process.env.NODE_ENV === "production";
+    return {
+        httpOnly: true,
+        secure: isProduction,
+        sameSite: isProduction ? "none" : "lax",
+        path: "/",
+    };
+}
 
+function sanitizeStudent(studentDoc) {
+    const obj = studentDoc.toObject ? studentDoc.toObject() : { ...studentDoc };
+    delete obj.password;
+    return obj;
+}
 
 export const registerStudent = async (req, res, next) => {
-    try {const hashedPassword = await bcrypt.hash(req.body.password, 10);
-         const student = await Student.create({
-            name: req.body.name,
-            email: req.body.email,
-            department: req.body.department,
-            age: req.body.age,
+    try {
+        const { name, email, department, age, password } = req.body;
+
+        if (!password || typeof password !== "string" || password.trim().length < 6) {
+            return res.status(400).json({
+                success: false,
+                message: "Password must be at least 6 characters long",
+            });
+        }
+
+        const normalizedEmail = email.trim().toLowerCase();
+        const existingStudent = await Student.findOne({ email: normalizedEmail });
+        if (existingStudent) {
+            return res.status(409).json({
+                success: false,
+                message: "Email already registered",
+            });
+        }
+
+        const hashedPassword = await bcrypt.hash(password, 10);
+        const student = await Student.create({
+            name: name.trim(),
+            email: normalizedEmail,
+            department: department.trim(),
+            age,
             password: hashedPassword,
-            role: "admin" // Set role to "admin" for registered students
+            role: "admin",
         });
-        res.status(201).json({ message: "Student registered successfully", student });
+
+        return res.status(201).json({
+            success: true,
+            message: "Student registered successfully",
+            student: sanitizeStudent(student),
+        });
     } catch (error) {
         next(error);
     }
@@ -24,81 +63,89 @@ export const registerStudent = async (req, res, next) => {
 
 export const getAllStudents = async (req, res, next) => {
     try {
-        const students = await Student.find();
-        logger.info("ALL STUDENTS FETCHED SUCCESSFULLY")
-        res.status(200).json(students);
-    } catch (error) { 
+        const students = await Student.find().select("-password");
+        logger.info("ALL STUDENTS FETCHED SUCCESSFULLY");
+        return res.status(200).json(students);
+    } catch (error) {
         next(error);
     }
-}
+};
 
 export const createStudent = async (req, res, next) => {
-   try{
-        let imageUrl = req.body.imageUrl || '';
-        let imagePublicId = req.body.imagePublicId || '';
-        if(req.file) {
+    try {
+        let imageUrl = req.body.imageUrl || "";
+        let imagePublicId = req.body.imagePublicId || "";
+        if (req.file) {
             const result = await uploadToCloudinary(req.file.buffer);
             imageUrl = result.secure_url;
             imagePublicId = result.public_id;
         }
+
+        const rawPassword =
+            typeof req.body.password === "string" && req.body.password.trim()
+                ? req.body.password
+                : crypto.randomBytes(16).toString("hex");
+
         const student = await Student.create({
-                name: req.body.name,
-                email: req.body.email,
-                department: req.body.department,
-                age: req.body.age,
-                password: await bcrypt.hash(req.body.password, 10),
-                imageurl: imageUrl,
-                impagePublicId: imagePublicId})
-                logger.info("Student added",{studentId: student.id});
-        res.status(201).json({message:"Student created successfully",student})
-        if(!student){return res.status(400).json({message:"Student not created"})}
-    }catch(error){next(error)}
-}
-export const getStudentById = async (req, res, next) => {
-    try {const student = await Student.findById(req.params.id);
-        if (!student) {
-            return res.status(404).json({ message: "Student not found" });
-        }
-        res.status(200).json(student);
+            name: req.body.name.trim(),
+            email: req.body.email.trim().toLowerCase(),
+            department: req.body.department.trim(),
+            age: req.body.age,
+            password: await bcrypt.hash(rawPassword, 10),
+            imageurl: imageUrl,
+            impagePublicId: imagePublicId,
+        });
+
+        logger.info("Student added", { studentId: student.id });
+        return res.status(201).json({
+            success: true,
+            message: "Student created successfully",
+            student: sanitizeStudent(student),
+        });
     } catch (error) {
         next(error);
     }
-}
+};
+
+export const getStudentById = async (req, res, next) => {
+    try {
+        const student = await Student.findById(req.params.id).select("-password");
+        if (!student) {
+            return res.status(404).json({
+                success: false,
+                message: "Student not found",
+            });
+        }
+        return res.status(200).json(student);
+    } catch (error) {
+        next(error);
+    }
+};
 
 export const updateStudentById = async (req, res, next) => {
-    try {const student = await Student.findByIdAndUpdate(req.params.id, req.body,{new:true,runvalidators:true});
-        logger.info("Student updated",{studentId: student.id});
-        if (!student) {
-            return res.status(404).json({ message: "Student not found" });
-        }
-        res.status(200).json(student);
-    } catch (error) {
-        next(error);
-    }
-}
-
-export const deleteStudentById = async (req, res, next) => {
     try {
-        const student = await Student.findByIdAndDelete(req.params.id);
-        logger.info("Student deleted",{studentId: student.id});
-        if (!student) {
-            return res.status(404).json({ message: "Student not found" });
+        const updates = {
+            name: req.body.name.trim(),
+            email: req.body.email.trim().toLowerCase(),
+            department: req.body.department.trim(),
+            age: req.body.age,
+        };
+
+        if (typeof req.body.password === "string" && req.body.password.trim()) {
+            updates.password = await bcrypt.hash(req.body.password, 10);
         }
-        res.status(200).json({ message: "Student deleted successfully" });
-    } catch (error) {
-        next(error);
-    }
-}
+        if (req.body.imageUrl !== undefined) {
+            updates.imageurl = req.body.imageUrl;
+        }
+        if (req.body.imagePublicId !== undefined) {
+            updates.impagePublicId = req.body.imagePublicId;
+        }
 
-export const loginStudent = async (req, res, next) => {
-    try {
-        const student = await Student.findOne({
-            email: req.body.email,
-        }).select("+password");
-
-        logger.info("Student logged in successfully", { studentId: student.id,
-            email: student.email
-        });
+        const student = await Student.findByIdAndUpdate(
+            req.params.id,
+            updates,
+            { returnDocument: "after", runValidators: true }
+        ).select("-password");
 
         if (!student) {
             return res.status(404).json({
@@ -107,11 +154,56 @@ export const loginStudent = async (req, res, next) => {
             });
         }
 
-        const isMatch = await bcrypt.compare(
-            req.body.password,
-            student.password
-        );
+        logger.info("Student updated", { studentId: student.id });
+        return res.status(200).json(student);
+    } catch (error) {
+        next(error);
+    }
+};
 
+export const deleteStudentById = async (req, res, next) => {
+    try {
+        const student = await Student.findByIdAndDelete(req.params.id).select("-password");
+        if (!student) {
+            return res.status(404).json({
+                success: false,
+                message: "Student not found",
+            });
+        }
+
+        logger.info("Student deleted", { studentId: student.id });
+        return res.status(200).json({
+            success: true,
+            message: "Student deleted successfully",
+        });
+    } catch (error) {
+        next(error);
+    }
+};
+
+export const loginStudent = async (req, res, next) => {
+    try {
+        const { email, password } = req.body || {};
+
+        if (!email || typeof email !== "string" || !password || typeof password !== "string") {
+            return res.status(400).json({
+                success: false,
+                message: "Email and password are required",
+            });
+        }
+
+        const student = await Student.findOne({
+            email: email.trim().toLowerCase(),
+        }).select("+password");
+
+        if (!student) {
+            return res.status(404).json({
+                success: false,
+                message: "Student not found",
+            });
+        }
+
+        const isMatch = await bcrypt.compare(password, student.password);
         if (!isMatch) {
             return res.status(401).json({
                 success: false,
@@ -119,44 +211,39 @@ export const loginStudent = async (req, res, next) => {
             });
         }
 
+        if (!process.env.JWT_SECRET) {
+            throw new Error("JWT_SECRET is not defined in environment variables");
+        }
+
         const token = jwt.sign(
             {
                 id: student._id,
                 name: student.name,
+                role: student.role,
             },
             process.env.JWT_SECRET,
-            {
-                expiresIn: "1d",
-            }
+            { expiresIn: "1d" }
         );
 
         res.cookie("token", token, {
-            httpOnly: true,
-            secure: true,
-            sameSite: "none",
+            ...getCookieOptions(),
             maxAge: 24 * 60 * 60 * 1000,
+        });
+
+        logger.info("Student logged in successfully", {
+            studentId: student.id,
+            email: student.email,
         });
 
         return res.status(200).json({
             success: true,
             message: "Login successful",
         });
-
     } catch (error) {
         console.error("Login error:", error);
         next(error);
     }
 };
-
-
-// export const getProfile = async (req, res) => {
-//   try {
-//     const student = await Student.findById(req);
-
-//   }catch(error){
-//     res.status(500).json({ message: "Failed to fetch profile", error: error.message });
-// }
-
 
 export const getProfile = async (req, res, next) => {
     res.set("Cache-Control", "no-store");
@@ -168,30 +255,24 @@ export const getProfile = async (req, res, next) => {
         if (!student) {
             return res.status(404).json({
                 success: false,
-                message: "Student not found"
+                message: "Student not found",
             });
         }
 
         return res.status(200).json({
             success: true,
-            student
+            student,
         });
-
     } catch (error) {
         next(error);
     }
 };
 
 export const logoutStudent = (req, res) => {
-    res.clearCookie("token", {
-        httpOnly: true,
-        secure: process.env.NODE_ENV === "production",
-        sameSite: "strict",
-        path: "/"
-    });
+    res.clearCookie("token", getCookieOptions());
 
     return res.status(200).json({
         success: true,
-        message: "Logout successful"
+        message: "Logout successful",
     });
 };

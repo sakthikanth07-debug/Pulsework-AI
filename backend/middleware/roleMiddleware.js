@@ -1,11 +1,13 @@
 const roleMiddleware = (...allowedRoles) => {
   return (req, res, next) => {
-    
-    if(!allowedRoles.includes(req.user.role)){
-      return res.status(403).json({message:"Access Denied"})
+    if (!req.user || !allowedRoles.includes(req.user.role)) {
+      return res.status(403).json({
+        success: false,
+        message: "Access Denied"
+      });
+    }
+    next();
   };
-  next();
-}
-}
+};
 
 export default roleMiddleware;

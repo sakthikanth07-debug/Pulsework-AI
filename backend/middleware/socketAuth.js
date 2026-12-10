@@ -5,11 +5,11 @@ const socketAuth = (socket, next) => {
     try {
         const cookieHeader = socket.handshake.headers.cookie || "";
 
-        const token = cookieHeader
+        const tokenEntry = cookieHeader
             .split(";")
             .find((item) => item.trim().startsWith("token="))
-            ?.trim()
-            .split("=")[1];
+            ?.trim();
+        const token = tokenEntry ? tokenEntry.slice("token=".length) : undefined;
 
         if (!token) {
             return next(new Error("Authentication required"));

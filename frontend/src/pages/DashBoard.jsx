@@ -17,19 +17,21 @@ const DashBoard = () => {
     }
 
    useEffect(() => {
+    const handleConnect = () => {
+        console.log("Connected:", socket.id);
+    };
+
+    const handleConnectError = (error) => {
+        console.log("Socket error:", error.message);
+    };
+
+    socket.on("connect", handleConnect);
+    socket.on("connect_error", handleConnectError);
     socket.connect();
 
-    socket.on("connect", () => {
-        console.log("Connected:", socket.id);
-    });
-
-    socket.on("connect_error", (error) => {
-        console.log("Socket error:", error.message);
-    });
-
     return () => {
-        socket.off("connect");
-        socket.off("connect_error");
+        socket.off("connect", handleConnect);
+        socket.off("connect_error", handleConnectError);
         socket.disconnect();
     };
 }, []);

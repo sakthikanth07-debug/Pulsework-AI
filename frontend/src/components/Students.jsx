@@ -1,11 +1,8 @@
-
 import React, { useState, useEffect } from 'react'
-import axios from 'axios'
 import { Button } from '../components/ui/button'
 import {
     getAllStudents,
     createStudent,
-    getStudentById,
     updateStudentById,
     deleteStudentById
 } from '../services/StudentApi'
@@ -19,13 +16,16 @@ function Students() {
         age: ""
     })
     const [editId, setEditId] = useState(null)
+    const [errorMessage, setErrorMessage] = useState("")
 
     const fetchStudents = async () => {
         try {
+            setErrorMessage("")
             const data = await getAllStudents()
             setStudents(data)
         } catch (error) {
             console.error("Error fetching students:", error)
+            setErrorMessage(error.response?.data?.message || "Failed to load students")
         }
     }
 
@@ -40,14 +40,13 @@ function Students() {
     const handleSubmit = async (e) => {
         e.preventDefault()
         try {
+            setErrorMessage("")
             const studentData = { ...formData, age: Number(formData.age) }
 
             if (editId) {
                 await updateStudentById(editId, studentData)
-                console.log("Student updated successfully")
             } else {
                 await createStudent(studentData)
-                console.log("Student created successfully")
             }
 
             setFormData({ name: "", email: "", department: "", age: "" })
@@ -55,12 +54,14 @@ function Students() {
             fetchStudents()
         } catch (error) {
             console.error("Error submitting form:", error)
+            setErrorMessage(error.response?.data?.message || "Failed to save student")
         }
     }
 
     const handleCancel = () => {
         setFormData({ name: "", email: "", department: "", age: "" })
         setEditId(null)
+        setErrorMessage("")
     }
 
     const handleEdit = (s) => {
@@ -71,15 +72,17 @@ function Students() {
             age: s.age
         })
         setEditId(s._id)
+        setErrorMessage("")
     }
 
     const handleDelete = async (id) => {
         try {
+            setErrorMessage("")
             await deleteStudentById(id)
-            console.log("Deleted Successfully")
             fetchStudents()
         } catch (error) {
-            console.error("Error in deleting")
+            console.error("Error in deleting:", error)
+            setErrorMessage(error.response?.data?.message || "Failed to delete student")
         }
     }
 
@@ -99,6 +102,12 @@ function Students() {
                 </div>
 
                 {/* Student Form */}
+                {errorMessage && (
+                    <div className='mb-6 rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-sm font-medium text-red-700'>
+                        {errorMessage}
+                    </div>
+                )}
+
                 <div className='w-full bg-white rounded-2xl shadow-lg border border-gray-200 p-6 md:p-8 mb-10'>
 
                     <h2 className='text-xl font-bold text-slate-800 mb-6'>

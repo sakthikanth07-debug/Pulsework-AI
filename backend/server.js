@@ -1,14 +1,16 @@
 
 import dns from "node:dns";
 
-dns.setServers(["8.8.8.8", "8.8.4.4"]);
+if (process.env.NODE_ENV !== "production") {
+    dns.setServers(["8.8.8.8", "8.8.4.4"]);
+}
 
 import "dotenv/config";
-import app from "./app.js";
+import app, { isOriginAllowed } from "./app.js";
 import { createServer } from "node:http";
 import connectDB from "./config/db.js";
 import { Server } from "socket.io";
-import socketAuth from "./middleware/socketAuth.js"
+import socketAuth from "./middleware/socketAuth.js";
 
 const PORT = process.env.PORT || 5000;
 
@@ -16,7 +18,7 @@ const server = createServer(app);
 
 const io = new Server(server, {
     cors: {
-        origin: process.env.CLIENT_URL,
+        origin: isOriginAllowed,
         credentials: true
     }
 });
