@@ -34,5 +34,5 @@ jobs:
       - name:  Build frontend
         run: npm run Build
         env:
-              VITE_API_URL: https://pulsework-ai-466h.onrender.com
-              VITE_SOCKET_URL: https://pulsework-ai-466h.onrender.com     
+          VITE_API_URL : https://pulsework-ai-466h.onrender.com
+          VITE_SOCKET_URL : https://pulsework-ai-466h.onrender.com     
