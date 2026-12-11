@@ -1,18 +1,22 @@
 import mongoose from "mongoose";
 
+const TEST_MONGO_URI =
+    process.env.TEST_MONGO_URI || "mongodb://127.0.0.1:27017/sms_test";
+
 export const connectTestDB = async () => {
-    await mongoose.connect(
-       "mongodb://localhost:27017/sms"
-    )
+    await mongoose.connect(TEST_MONGO_URI, {
+        serverSelectionTimeoutMS: 5000,
+    });
 };
 
 export const clearTestDB = async () => {
-    await mongoose.connection.dropDatabase();
+    if (mongoose.connection.readyState === 1) {
+        await mongoose.connection.dropDatabase();
+    }
 };
 
 export const closeTestDB = async () => {
-    await mongoose.disconnect();
+    if (mongoose.connection.readyState !== 0) {
+        await mongoose.disconnect();
+    }
 };
-
-console.log("connected")
-

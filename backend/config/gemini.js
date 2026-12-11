@@ -1,7 +1,19 @@
 import { GoogleGenAI } from "@google/genai";
 
-const ai = new GoogleGenAI({
-  apiKey: process.env.GEMINI_API_KEY,
-});
+let aiClient = null;
 
-export default ai;
+export function getGeminiClient() {
+  if (!process.env.GEMINI_API_KEY) {
+    return null;
+  }
+
+  if (!aiClient) {
+    aiClient = new GoogleGenAI({
+      apiKey: process.env.GEMINI_API_KEY,
+    });
+  }
+
+  return aiClient;
+}
+
+export default getGeminiClient;

@@ -1,9 +1,10 @@
-import ai from "../config/gemini.js";
+import getGeminiClient from "../config/gemini.js";
 import sanitizeOutput from "../utils/sanitizeOutput.js";
 
 export const askGemini = async(req,res)=>{
     try{
-        if (!process.env.GEMINI_API_KEY) {
+        const ai = getGeminiClient();
+        if (!ai) {
             return res.status(503).json({
                 success: false,
                 message: "AI service is not configured"
