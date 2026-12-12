@@ -1,5 +1,5 @@
 
-import PdfChat from "./components/pdfChat";
+import PdfChat from "../components/PdfChat";
 
 function App() {
 
