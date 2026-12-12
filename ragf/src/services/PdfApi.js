@@ -1,13 +1,17 @@
-const API_URL = "http://localhost:5000/api/documents";
+const BASE_URL = (import.meta.env.VITE_API_URL || "http://localhost:5000").replace(/\/+$/, "");
+const API_URL = `${BASE_URL}/api/documents`;
 
 async function getError(response) {
   const data = await response.json().catch(() => null);
-  throw new Error(data?.message || "Request failed");
+  const message = data?.error
+    ? `${data.message || "Request failed"}: ${data.error}`
+    : data?.message || `Request failed (${response.status})`;
+  throw new Error(message);
 }
 
 export async function uploadPDF(file) {
   const formData = new FormData();
-  formData.append("pdf", file);
+  formData.append("file", file);
 
   const response = await fetch(`${API_URL}/upload`, {
     method: "POST",

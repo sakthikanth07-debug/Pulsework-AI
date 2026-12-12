@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { uploadPDF, askQuestion } from "./services/PdfApi";
+import { uploadPDF, askQuestion } from "../services/PdfApi.js";
 
 function PdfChat() {
   const [file, setFile] = useState(null);
@@ -53,7 +53,7 @@ function PdfChat() {
 
       setAnswer(response.data.answer);
     } catch (error) {
-      alert(error.response?.data?.message || "Failed");
+      alert(error.response?.data?.message || error.message || "Failed");
     } finally {
       setLoading(false);
     }
