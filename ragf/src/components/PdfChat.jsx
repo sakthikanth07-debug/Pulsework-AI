@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { uploadPDF, askQuestion } from "./services/PdfApi.js";
+import { uploadPDF, askQuestion } from "../services/PdfApi.js";
 
 function PdfChat() {
 
