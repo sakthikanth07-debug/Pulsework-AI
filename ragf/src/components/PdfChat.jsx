@@ -1,8 +1,7 @@
 import { useState } from "react";
-import { uploadPDF, askQuestion } from "../services/PdfApi.js";
+import { uploadPDF, askQuestion } from "./services/PdfApi";
 
 function PdfChat() {
-
   const [file, setFile] = useState(null);
 
   const [documentId, setDocumentId] = useState("");
@@ -15,14 +14,12 @@ function PdfChat() {
 
   // Upload PDF
   const handleUpload = async () => {
-
     if (!file) {
       alert("Please select a PDF");
       return;
     }
 
     try {
-
       setLoading(true);
 
       const response = await uploadPDF(file);
@@ -30,22 +27,15 @@ function PdfChat() {
       setDocumentId(response.data.documentId);
 
       alert("PDF uploaded successfully!");
-
     } catch (error) {
-
-      alert(error.response?.data?.message || "Upload failed");
-
+      alert(error.response?.data?.message || error.message || "Upload failed");
     } finally {
-
       setLoading(false);
-
     }
-
   };
 
   // Ask question
   const handleAsk = async () => {
-
     if (!documentId) {
       alert("Upload PDF first");
       return;
@@ -57,32 +47,20 @@ function PdfChat() {
     }
 
     try {
-
       setLoading(true);
 
-      const response = await askQuestion(
-        question,
-        documentId
-      );
+      const response = await askQuestion(question, documentId);
 
       setAnswer(response.data.answer);
-
     } catch (error) {
-
       alert(error.response?.data?.message || "Failed");
-
     } finally {
-
       setLoading(false);
-
     }
-
   };
 
   return (
-
     <div className="chat-container">
-
       <h2>PDF AI Chatbot</h2>
 
       {/* PDF Upload */}
@@ -97,9 +75,7 @@ function PdfChat() {
         Upload PDF
       </button>
 
-      {documentId && (
-        <p>PDF uploaded successfully!</p>
-      )}
+      {documentId && <p>PDF uploaded successfully!</p>}
 
       <hr />
 
@@ -126,11 +102,8 @@ function PdfChat() {
           <p>{answer}</p>
         </div>
       )}
-
     </div>
-
   );
-
 }
 
 export default PdfChat;

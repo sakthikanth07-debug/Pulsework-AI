@@ -1,27 +1,40 @@
+const API_URL = "http://localhost:5000/api/documents";
 
-import axios from "axios";
+async function getError(response) {
+  const data = await response.json().catch(() => null);
+  throw new Error(data?.message || "Request failed");
+}
 
-const API = axios.create({
-  baseURL: "http://localhost:5000/api/documents"
-});
-
-// Upload PDF
-export const uploadPDF = (file) => {
-
+export async function uploadPDF(file) {
   const formData = new FormData();
+  formData.append("pdf", file);
 
-  formData.append("file", file);
-
-  return API.post("/upload", formData);
-
-};
-
-// Ask question
-export const askQuestion = (question, documentId) => {
-
-  return API.post("/ask", {
-    question,
-    documentId
+  const response = await fetch(`${API_URL}/upload`, {
+    method: "POST",
+    body: formData,
   });
 
-};
+  if (!response.ok) {
+    await getError(response);
+  }
+
+  const data = await response.json();
+  return { data };
+}
+
+export async function askQuestion(question, documentId) {
+  const response = await fetch(`${API_URL}/ask`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ question, documentId }),
+  });
+
+  if (!response.ok) {
+    await getError(response);
+  }
+
+  const data = await response.json();
+  return { data };
+}
